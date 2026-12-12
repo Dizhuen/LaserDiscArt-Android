@@ -96,4 +96,4 @@ fun buildDvdPayloadBitOffsets(): IntArray {
         offsets[k] = row * 2976 + bitInRow
     }
     return offsets
-} s: RenderSettings) {
+}
