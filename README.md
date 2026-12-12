@@ -1,2 +1,7 @@
-# LaserDiscArt-Android
-Android companion for LaserDiscArt — 1:1 PC math, 21 effects, 10 dithers &amp; sequential split-part image export
+# LaserDiscArt Android (v4.1)
+
+Android-компаньон для [Dizhuen/LaserDiscArt](https://github.com/Dizhuen/LaserDiscArt) с 1:1 переносом всей математики ПК-версии:
+- Идентичная геометрия спирали `SpiralGeometry` (16 384 шага LUT, кубический дрейф шага `p1..p3`, импорт `laserdiscart_calibration.cfg` с ПК).
+- Точный скремблер DVD ECMA-267, режимы DSV (`WriteSafeL1`, `WriteSafeL2`, `Off`), прекомпенсация CIRC ECMA-130 для CD-R.
+- 21 эффект оптического мастеринга, аутлайна, сглаживания и графики + 10 алгоритмов дизеринга + экспорт `2048×2048` / `4096×4096 Ultra-HD`.
+- **Разбиение образа на части** (`256 МБ`, `512 МБ`, `1 ГБ`, `2 ГБ`) и **поочерёдная генерация по одной части** с автоматическим SHA-256 манифестом `.ldajoin` для последующего объединения в ПК-версии `LaserDiscArt` (кнопка «Объединить части с Android»).
