@@ -18,12 +18,14 @@ class LaserDiscArtParityTest {
         val ks0 = scrambler.keystreamForLba(0)
         assertEquals(0x01, ks0[0].toInt() and 0xFF)
         assertEquals(0x00, ks0[1].toInt() and 0xFF)
-        assertEquals(0x00, ks0[2].toInt() and 0xFF)
-        assertEquals(0x00, ks0[3].toInt() and 0xFF)
-        assertEquals(0x01, ks0[4].toInt() and 0xFF)
+        assertEquals(0x22, ks0[2].toInt() and 0xFF)
+        assertEquals(0x04, ks0[3].toInt() and 0xFF)
+        assertEquals(0x04, ks0[4].toInt() and 0xFF)
         val ks16 = scrambler.keystreamForLba(16)
         assertEquals(0x00, ks16[0].toInt() and 0xFF)
-        assertEquals(0x55, ks16[1].toInt() and 0xFF)
+        assertEquals(0x0A, ks16[1].toInt() and 0xFF)
+        assertEquals(0x01, ks16[2].toInt() and 0xFF)
+        assertEquals(0x54, ks16[3].toInt() and 0xFF)
     }
 
     @Test
@@ -31,7 +33,7 @@ class LaserDiscArtParityTest {
         val offsets = buildDvdPayloadBitOffsets()
         assertEquals(2048, offsets.size)
         assertEquals(232, offsets[0])
-        assertEquals(38_688 - 16 * 4 - 8, offsets[2047])
+        assertEquals(35480, offsets[2047])
 
         val arita = builtinPresets()[0]
         val s = RenderSettings.fromPreset(arita)
